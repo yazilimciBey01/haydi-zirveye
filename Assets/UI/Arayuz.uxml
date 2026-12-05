@@ -1,0 +1,122 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Arayuz.uss" />
+    <ui:VisualElement name="kok" class="kok" picking-mode="Ignore">
+
+        <!-- ============ ANA MENÜ ============ -->
+        <ui:VisualElement name="menu" class="ekran" picking-mode="Ignore">
+            <ui:VisualElement class="menu-karartma" picking-mode="Ignore" />
+            <ui:VisualElement class="menu-sol" picking-mode="Ignore">
+                <ui:Label text="HAYDİ" class="baslik-ust" />
+                <ui:Label text="ZİRVEYE!" class="baslik" />
+                <ui:Label text="Dev eşyaların üstünden gökyüzüne tırman. Tek bir hata seni aşağı düşürebilir!" class="alt-baslik" />
+                <ui:Button name="btnBasla" text="OYUNA BAŞLA" class="buton birincil" />
+                <ui:Button name="btnZorluk" text="ZORLUK: NORMAL" class="buton" />
+                <ui:Button name="btnKontroller" text="KONTROLLER" class="buton" />
+                <ui:Button name="btnAyarlar" text="AYARLAR" class="buton" />
+                <ui:Button name="btnCikis" text="ÇIKIŞ" class="buton ikincil" />
+            </ui:VisualElement>
+            <ui:VisualElement class="rekor-kart">
+                <ui:Label text="SÜRELER" class="kart-baslik" />
+                <ui:VisualElement class="satir">
+                    <ui:Label text="Rekor Süre · Normal" class="satir-ad" />
+                    <ui:Label name="rekorNormal" text="--:--" class="satir-deger" />
+                </ui:VisualElement>
+                <ui:VisualElement class="satir">
+                    <ui:Label text="Rekor Süre · Zor" class="satir-ad" />
+                    <ui:Label name="rekorZor" text="--:--" class="satir-deger" />
+                </ui:VisualElement>
+                <ui:VisualElement class="satir">
+                    <ui:Label text="Son Oynanan Süre" class="satir-ad" />
+                    <ui:Label name="sonSure" text="--:--" class="satir-deger" />
+                </ui:VisualElement>
+                <ui:Label name="sonNot" text="" class="satir-not" />
+            </ui:VisualElement>
+            <ui:Label class="kunye" text="Modeller: Poly Haven  ·  Karakter: Quaternius  ·  Müzik: TinyWorlds, Cleyton Kauffman  ·  Hepsi CC0" />
+        </ui:VisualElement>
+
+        <!-- ============ OYUN İÇİ (HUD) ============ -->
+        <ui:VisualElement name="hud" class="ekran" picking-mode="Ignore">
+            <ui:VisualElement class="hud-kart" picking-mode="Ignore">
+                <ui:Label text="YÜKSEKLİK" class="hud-etiket" />
+                <ui:VisualElement class="hud-satir">
+                    <ui:Label name="hudYukseklik" text="0" class="hud-buyuk" />
+                    <ui:Label name="hudHedef" text="/ 0 m" class="hud-kucuk" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hud-alt">
+                    <ui:Label name="hudSure" text="00:00.0" class="hud-bilgi" />
+                    <ui:Label name="hudDusus" text="Düşüş: 0" class="hud-bilgi" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="ilerleme" picking-mode="Ignore">
+                <ui:VisualElement name="ilerlemeDolu" class="ilerleme-dolu" />
+                <ui:VisualElement name="ilerlemeRekor" class="ilerleme-rekor" />
+                <ui:Label text="ZİRVE" class="ilerleme-baslik" />
+            </ui:VisualElement>
+            <ui:Label name="kosu" text="KOŞU" class="kosu" />
+            <ui:Label name="bildirim" text="" class="bildirim" />
+            <ui:Label text="Shift: Koş    ·    Boşluk: Zıpla    ·    R: Kontrol noktası    ·    Esc: Duraklat" class="ipucu" />
+        </ui:VisualElement>
+
+        <!-- ============ DURAKLATMA ============ -->
+        <ui:VisualElement name="duraklat" class="ekran ortala karartma">
+            <ui:VisualElement class="panel">
+                <ui:Label text="DURAKLATILDI" class="panel-baslik" />
+                <ui:Button name="btnDevam" text="DEVAM ET" class="buton birincil" />
+                <ui:Button name="btnYeniden" text="YENİDEN BAŞLA" class="buton" />
+                <ui:Button name="btnAyarlar2" text="AYARLAR" class="buton" />
+                <ui:Button name="btnAnaMenu" text="ANA MENÜ" class="buton ikincil" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ============ AYARLAR ============ -->
+        <ui:VisualElement name="ayarlar" class="ekran ortala karartma">
+            <ui:VisualElement class="panel genis">
+                <ui:Label text="AYARLAR" class="panel-baslik" />
+                <ui:Label text="KONTROL" class="bolum-baslik" />
+                <ui:Slider name="ayHassasiyet" label="Fare hassasiyeti" low-value="0.03" high-value="0.4" class="ayar" />
+                <ui:Toggle name="ayTersY" label="Fareyi ters çevir" class="ayar" />
+                <ui:Slider name="ayFov" label="Görüş açısı" low-value="50" high-value="90" class="ayar" />
+                <ui:Label text="SES" class="bolum-baslik" />
+                <ui:Slider name="ayMuzik" label="Müzik" low-value="0" high-value="1" class="ayar" />
+                <ui:Slider name="ayEfekt" label="Efektler" low-value="0" high-value="1" class="ayar" />
+                <ui:Label text="GÖRÜNTÜ" class="bolum-baslik" />
+                <ui:DropdownField name="ayKalite" label="Grafik kalitesi" class="ayar" />
+                <ui:Toggle name="ayTamEkran" label="Tam ekran" class="ayar" />
+                <ui:Button name="btnGeri" text="GERİ" class="buton birincil orta" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ============ KONTROLLER ============ -->
+        <ui:VisualElement name="kontroller" class="ekran ortala karartma">
+            <ui:VisualElement class="panel genis">
+                <ui:Label text="KONTROLLER" class="panel-baslik" />
+                <ui:VisualElement class="tus-satir"><ui:Label text="W A S D" class="tus" /><ui:Label text="Yürü (kameraya göre)" class="tus-aciklama" /></ui:VisualElement>
+                <ui:VisualElement class="tus-satir"><ui:Label text="SHIFT" class="tus" /><ui:Label text="Koş: daha hızlı, daha uzağa zıplarsın" class="tus-aciklama" /></ui:VisualElement>
+                <ui:VisualElement class="tus-satir"><ui:Label text="BOŞLUK" class="tus" /><ui:Label text="Zıpla: basılı tutarsan daha yükseğe" class="tus-aciklama" /></ui:VisualElement>
+                <ui:VisualElement class="tus-satir"><ui:Label text="FARE" class="tus" /><ui:Label text="Kamerayı çevir, tekerlekle yakınlaş" class="tus-aciklama" /></ui:VisualElement>
+                <ui:VisualElement class="tus-satir"><ui:Label text="R" class="tus" /><ui:Label text="Son kontrol noktasına dön (Normal zorluk)" class="tus-aciklama" /></ui:VisualElement>
+                <ui:VisualElement class="tus-satir"><ui:Label text="HAVADA W A S D" class="tus" /><ui:Label text="Havadayken de yön verebilirsin" class="tus-aciklama" /></ui:VisualElement>
+                <ui:VisualElement class="tus-satir"><ui:Label text="ESC" class="tus" /><ui:Label text="Oyunu duraklat" class="tus-aciklama" /></ui:VisualElement>
+                <ui:Label class="aciklama" text="Yatak, yastık, limon ve kanepe seni zıplatır. Yağlı tahta ve tava buz gibi kaygandır. Karton kutu ve kruvasan basınca çöker, oyalanma! Televizyonlar kaybolur, dev hoparlör rüzgârıyla iter, sallanan toplar savurur. Bayraklar kontrol noktasıdır; Zor modda kontrol noktası yoktur, düşersen düştüğün yerden yeniden tırmanırsın!" />
+                <ui:Button name="btnGeri2" text="GERİ" class="buton birincil orta" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ============ BİTİŞ ============ -->
+        <ui:VisualElement name="bitis" class="ekran ortala karartma">
+            <ui:VisualElement class="panel">
+                <ui:Label text="ZİRVEYE ULAŞTIN!" class="panel-baslik altin" />
+                <ui:Label name="bitisRozet" text="YENİ REKOR!" class="rozet" />
+                <ui:VisualElement class="istatistik">
+                    <ui:VisualElement class="stat"><ui:Label text="SÜRE" class="stat-ad" /><ui:Label name="bitisSure" text="00:00.0" class="stat-deger" /></ui:VisualElement>
+                    <ui:VisualElement class="stat"><ui:Label text="DÜŞÜŞ" class="stat-ad" /><ui:Label name="bitisDusus" text="0" class="stat-deger" /></ui:VisualElement>
+                    <ui:VisualElement class="stat"><ui:Label text="REKOR" class="stat-ad" /><ui:Label name="bitisRekor" text="--:--" class="stat-deger" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Button name="btnTekrar" text="TEKRAR OYNA" class="buton birincil" />
+                <ui:Button name="btnAnaMenu2" text="ANA MENÜ" class="buton ikincil" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="perde" class="perde kapali" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>
