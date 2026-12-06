@@ -1,0 +1,408 @@
+/* =========================================================
+   Haydi Zirveye! — arayüz stilleri (UI Toolkit / USS)
+   Renkler: kehribar #FFB020 (ana), mercan #FF6B3D (vurgu),
+            lacivert cam rgba(14,20,36,.9) (panel)
+   ========================================================= */
+
+.kok {
+    flex-grow: 1;
+    -unity-font-definition: url("Fontlar/Nunito-SemiBold.ttf");
+    color: rgb(244, 246, 251);
+}
+
+Label {
+    color: rgb(244, 246, 251);
+    padding: 0;
+    margin: 0;
+}
+
+/* ---------- Ekranlar ve açılış animasyonu ---------- */
+.ekran {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    transition-property: opacity, translate;
+    transition-duration: 0.35s;
+    transition-timing-function: ease-out-cubic;
+}
+.giris {
+    opacity: 0;
+    translate: 0 26px;
+}
+.ortala {
+    align-items: center;
+    justify-content: center;
+}
+.karartma {
+    background-color: rgba(6, 10, 20, 0.6);
+}
+.perde {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgb(0, 0, 0);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 1s;
+}
+.perde.kapali {
+    opacity: 1;
+}
+
+/* ---------- Ana menü ---------- */
+.menu-karartma {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 65%;
+    background-image: url("Gorseller/gradyan_sol.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.menu-sol {
+    position: absolute;
+    left: 130px; top: 0; bottom: 0;
+    width: 700px;
+    justify-content: center;
+}
+.baslik-ust {
+    font-size: 70px;
+    -unity-font-definition: url("Fontlar/Baloo2-ExtraBold.ttf");
+    letter-spacing: 10px;
+    margin-bottom: -56px;
+    text-shadow: 0 5px 0 rgba(0, 0, 0, 0.35);
+}
+.baslik {
+    font-size: 170px;
+    -unity-font-definition: url("Fontlar/Baloo2-ExtraBold.ttf");
+    color: rgb(255, 176, 32);
+    text-shadow: 0 9px 0 rgb(170, 78, 12);
+    margin-bottom: -18px;
+}
+.alt-baslik {
+    font-size: 30px;
+    color: rgb(221, 228, 242);
+    margin-bottom: 44px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+.rekor-kart {
+    position: absolute;
+    right: 80px; bottom: 90px;
+    min-width: 340px;
+    padding: 22px 30px;
+    border-radius: 22px;
+    background-color: rgba(10, 16, 30, 0.72);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.07);
+}
+.kart-baslik {
+    font-size: 22px;
+    letter-spacing: 5px;
+    color: rgb(255, 176, 32);
+    -unity-font-definition: url("Fontlar/Nunito-ExtraBold.ttf");
+    margin-bottom: 10px;
+}
+.satir {
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 3px 0;
+}
+.satir-ad { font-size: 28px; color: rgb(201, 210, 227); }
+.satir-ad { margin-right: 28px; }
+.satir-deger { font-size: 28px; -unity-font-definition: url("Fontlar/Nunito-ExtraBold.ttf"); }
+.satir-not { font-size: 18px; color: rgb(154, 167, 192); -unity-text-align: middle-right; }
+.kunye {
+    position: absolute;
+    left: 130px; bottom: 30px;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- Butonlar ---------- */
+.buton {
+    width: 440px;
+    height: 76px;
+    margin: 8px 0;
+    padding: 0 0 0 34px;
+    border-width: 0;
+    border-radius: 18px;
+    background-color: rgba(255, 255, 255, 0.10);
+    color: rgb(244, 246, 251);
+    font-size: 30px;
+    letter-spacing: 3px;
+    -unity-font-definition: url("Fontlar/Nunito-ExtraBold.ttf");
+    -unity-text-align: middle-left;
+    transition-property: scale, translate, background-color, color;
+    transition-duration: 0.14s;
+    transition-timing-function: ease-out;
+}
+.buton:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    translate: 12px 0;
+}
+.buton:active {
+    scale: 0.97 0.97;
+}
+.buton:focus {
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0.85);
+}
+.buton.birincil {
+    background-color: rgb(255, 176, 32);
+    color: rgb(42, 22, 0);
+}
+.buton.birincil:hover {
+    background-color: rgb(255, 199, 84);
+}
+.buton.ikincil {
+    background-color: rgba(0, 0, 0, 0.28);
+    color: rgb(201, 210, 227);
+}
+
+/* ---------- Paneller (duraklat, ayarlar, bitiş...) ---------- */
+.panel {
+    min-width: 580px;
+    padding: 44px 60px;
+    border-radius: 30px;
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(14, 20, 36, 0.93);
+    align-items: center;
+}
+.panel.genis {
+    width: 920px;
+    align-items: stretch;
+}
+.panel .buton {
+    width: 470px;
+    padding: 0;
+    -unity-text-align: middle-center;
+}
+.panel .buton:hover {
+    translate: 0 0;
+    scale: 1.03 1.03;
+}
+.buton.orta {
+    align-self: center;
+    margin-top: 26px;
+}
+.panel-baslik {
+    font-size: 66px;
+    -unity-font-definition: url("Fontlar/Baloo2-ExtraBold.ttf");
+    -unity-text-align: middle-center;
+    margin-bottom: 18px;
+}
+.altin {
+    color: rgb(255, 176, 32);
+    text-shadow: 0 6px 0 rgb(170, 78, 12);
+}
+.bolum-baslik {
+    font-size: 20px;
+    letter-spacing: 5px;
+    color: rgb(255, 176, 32);
+    -unity-font-definition: url("Fontlar/Nunito-ExtraBold.ttf");
+    margin: 18px 0 2px 0;
+}
+
+/* Ayar satırları */
+.ayar {
+    margin: 7px 0;
+    min-height: 44px;
+    align-items: center;
+}
+.ayar > .unity-base-field__label,
+.ayar > .unity-toggle__input > .unity-label {
+    font-size: 26px;
+    min-width: 330px;
+    color: rgb(221, 228, 242);
+}
+.ayar .unity-base-slider__dragger {
+    width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    border-width: 0;
+    background-color: rgb(255, 176, 32);
+    margin-top: -10px;
+}
+.ayar .unity-base-slider__tracker {
+    height: 6px;
+    border-radius: 3px;
+    border-width: 0;
+    background-color: rgba(255, 255, 255, 0.18);
+}
+.ayar .unity-toggle__checkmark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border-width: 0;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+.ayar:checked .unity-toggle__checkmark {
+    background-color: rgb(255, 176, 32);
+}
+.ayar .unity-base-popup-field__input {
+    font-size: 24px;
+    height: 44px;
+    border-radius: 10px;
+    border-width: 0;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: rgb(244, 246, 251);
+}
+
+/* Nasıl oynanır */
+.tus-satir {
+    flex-direction: row;
+    align-items: center;
+    margin: 6px 0;
+}
+.tus {
+    min-width: 230px;
+    margin-right: 28px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border-bottom-width: 5px;
+    border-color: rgba(0, 0, 0, 0.45);
+    background-color: rgba(255, 255, 255, 0.13);
+    font-size: 24px;
+    -unity-font-definition: url("Fontlar/Nunito-ExtraBold.ttf");
+    -unity-text-align: middle-center;
+}
+.tus-aciklama { font-size: 27px; color: rgb(221, 228, 242); }
+.aciklama {
+    margin: 22px 0 0 0;
+    font-size: 24px;
+    color: rgb(201, 210, 227);
+    white-space: normal;
+}
+
+/* Bitiş */
+.rozet {
+    margin-bottom: 16px;
+    padding: 6px 22px;
+    border-radius: 14px;
+    background-color: rgb(255, 107, 61);
+    font-size: 24px;
+    letter-spacing: 4px;
+    -unity-font-definition: url("Fontlar/Nunito-ExtraBold.ttf");
+}
+.istatistik {
+    flex-direction: row;
+    margin: 8px 0 26px 0;
+}
+.stat {
+    min-width: 170px;
+    margin: 0 8px;
+    padding: 14px 24px;
+    border-radius: 18px;
+    background-color: rgba(255, 255, 255, 0.07);
+    align-items: center;
+}
+.stat-ad { font-size: 20px; letter-spacing: 3px; color: rgb(154, 167, 192); }
+.stat-deger { font-size: 46px; -unity-font-definition: url("Fontlar/Baloo2-ExtraBold.ttf"); }
+
+/* ---------- HUD ---------- */
+.hud-kart {
+    position: absolute;
+    left: 40px; top: 34px;
+    padding: 16px 30px 18px 26px;
+    border-radius: 22px;
+    border-left-width: 7px;
+    border-color: rgb(255, 176, 32);
+    background-color: rgba(10, 16, 30, 0.62);
+}
+.hud-etiket {
+    font-size: 20px;
+    letter-spacing: 5px;
+    color: rgb(154, 167, 192);
+    -unity-font-definition: url("Fontlar/Nunito-ExtraBold.ttf");
+}
+.hud-satir {
+    flex-direction: row;
+    align-items: flex-end;
+}
+.hud-buyuk {
+    font-size: 88px;
+    -unity-font-definition: url("Fontlar/Baloo2-ExtraBold.ttf");
+    margin: -18px 0 -22px 0;
+}
+.hud-kucuk {
+    font-size: 30px;
+    color: rgb(154, 167, 192);
+    margin: 0 0 4px 12px;
+}
+.hud-alt {
+    flex-direction: row;
+    margin-top: 8px;
+}
+.hud-bilgi {
+    font-size: 26px;
+    margin-right: 28px;
+    -unity-font-definition: url("Fontlar/Nunito-ExtraBold.ttf");
+}
+.ilerleme {
+    position: absolute;
+    right: 52px; top: 150px; bottom: 150px;
+    width: 16px;
+    border-radius: 8px;
+    background-color: rgba(10, 16, 30, 0.55);
+}
+.ilerleme-dolu {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 0%;
+    border-radius: 8px;
+    background-color: rgb(255, 176, 32);
+}
+.ilerleme-rekor {
+    position: absolute;
+    left: -9px; right: -9px; bottom: 0%;
+    height: 4px;
+    border-radius: 2px;
+    background-color: rgb(255, 255, 255);
+}
+.ilerleme-baslik {
+    position: absolute;
+    top: -46px; left: -42px;
+    width: 100px;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: rgb(255, 176, 32);
+    -unity-font-definition: url("Fontlar/Nunito-ExtraBold.ttf");
+    -unity-text-align: middle-center;
+}
+.kosu {
+    position: absolute;
+    left: 44px; top: 230px;
+    padding: 4px 14px;
+    border-radius: 10px;
+    background-color: rgb(255, 107, 61);
+    font-size: 20px;
+    letter-spacing: 4px;
+    -unity-font-definition: url("Fontlar/Nunito-ExtraBold.ttf");
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+}
+.kosu.acik {
+    opacity: 1;
+}
+.bildirim {
+    position: absolute;
+    left: 0; right: 0; top: 120px;
+    -unity-text-align: middle-center;
+    font-size: 42px;
+    -unity-font-definition: url("Fontlar/Nunito-ExtraBold.ttf");
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    translate: 0 -18px;
+    transition-property: opacity, translate;
+    transition-duration: 0.3s;
+}
+.bildirim.gorunur {
+    opacity: 1;
+    translate: 0 0;
+}
+.ipucu {
+    position: absolute;
+    left: 0; right: 0; bottom: 26px;
+    -unity-text-align: middle-center;
+    font-size: 22px;
+    color: rgba(255, 255, 255, 0.7);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
